@@ -996,7 +996,7 @@ dteditmod <- function(input, output, session,
         }
       )
     },
-    finalize = function() {
+    destroy_handles = function() {
       # remove the observeEvents, if they exist
       # otherwise, when the modal dialog closes, observeEvents will accumulate
       if (!is.null(self$handles)) {
@@ -1054,7 +1054,7 @@ dteditmod <- function(input, output, session,
 
   observeEvent(input[[paste0(name, "_insert_cancel")]], {
     # the '_cancel' event is observed from the 'addModal' popup
-    inputEvent_handles$finalize() # remove the observeEvents
+    inputEvent_handles$destroy_handles() # remove the observeEvents
     shiny::removeModal() # close the modal without saving
   })
 
@@ -1126,7 +1126,7 @@ dteditmod <- function(input, output, session,
                  rownames = datatable.rownames
       )
       result$edit.count <- result$edit.count + 1
-      inputEvent_handles$finalize() # remove the observeEvents
+      inputEvent_handles$destroy_handles() # remove the observeEvents
       shiny::removeModal()
       return(TRUE)
     }, error = function(e) {
@@ -1194,7 +1194,7 @@ dteditmod <- function(input, output, session,
 
   observeEvent(input[[paste0(name, "_update_cancel")]], {
     # the '_cancel' event is observed from the 'editModal' popup
-    inputEvent_handles$finalize() # remove the observeEvents
+    inputEvent_handles$destroy_handles() # remove the observeEvents
     shiny::removeModal() # close the modal without saving
   })
 
@@ -1255,7 +1255,7 @@ dteditmod <- function(input, output, session,
                    rownames = datatable.rownames
         )
         result$edit.count <- result$edit.count + 1
-        inputEvent_handles$finalize() # remove the observeEvents
+        inputEvent_handles$destroy_handles() # remove the observeEvents
         shiny::removeModal()
         return(TRUE)
       }, error = function(e) {
